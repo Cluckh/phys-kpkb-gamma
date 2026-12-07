@@ -1,6 +1,6 @@
 # Рейтинг груп
 
-Сторінка: `https://cluckh.github.io/gamma/`, а посилання на конкретну групу виглядає так: `…/gamma/#101`.
+Сторінка: `https://cluckh.github.io/phys-kpkb-gamma/`, а посилання на конкретну групу виглядає так: `…/phys-kpkb-gamma/#101`.
 
 - **Учні** просто відкривають посилання. Вони бачать бали, а натиснувши на студента, ще й історію його балів і скільки разів його викликали. Змінювати там нічого не можна.
 - **Викладач** натискає замок унизу і один раз на кожному своєму пристрої вводить GitHub-токен. Далі кожна зміна сама зберігається комітом у `data.json`.
@@ -8,7 +8,7 @@
 ## Токен для викладача
 
 1. https://github.com/settings/personal-access-tokens/new (Fine-grained token)
-2. Resource owner: **Cluckh** → Repository access → Only select repositories → `gamma`
+2. Resource owner: **Cluckh** → Repository access → Only select repositories → `phys-kpkb-gamma`
 3. Permissions → Repository → Contents: **Read and write**
 4. Вставте токен у вікно, яке відкривається замком на сторінці.
 
@@ -24,4 +24,4 @@
 
 Скрипт Classroom (файл `Рейтинг.gs` у проєкті Apps Script «Двигун тестів») раз на 30 хвилин додає +1 бал за кожну здану роботу: тест, конспект, будь-яке завдання. В історії студента такий бал підписаний «Classroom: назва роботи». Кожна робота рахується один раз, а журнал усіх нарахувань лежить у таблиці «Classroom → рейтинг» на Google Диску.
 
-Скрипту потрібен **окремий** токен (не той, що в замку на сторінці): fine-grained, лише сховище `gamma`, Contents: Read and write. Він вписується в Apps Script → ⚙ Налаштування проєкту → Властивості скрипта → `GITHUB_TOKEN`.
+Скрипту потрібен **окремий** токен (не той, що в замку на сторінці): fine-grained, лише сховище `phys-kpkb-gamma`, Contents: Read and write. Він вписується в Apps Script → ⚙ Налаштування проєкту → Властивості скрипта → `GITHUB_TOKEN`.
