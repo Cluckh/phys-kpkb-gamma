@@ -287,7 +287,7 @@ textarea.field{height:auto;padding:12px 14px;resize:vertical;line-height:1.5;fon
 .hist .d{font-family:var(--f-display);font-weight:700}
 .hist .d.up{color:var(--gold-hi)}
 .hist .d.down{color:var(--minus)}
-.hist .t{color:var(--muted);font-size:14px}
+.hist .t{color:var(--muted);font-size:14px;text-align:right;margin-left:12px}
 
 .toast{
   position:fixed;left:50%;bottom:calc(var(--tabbar) + 18px + env(safe-area-inset-bottom,0px));z-index:40;
@@ -570,7 +570,7 @@ textarea.field{height:auto;padding:12px 14px;resize:vertical;line-height:1.5;fon
 const LS_KEY = 'rating.v1', LS_ACTIVE = 'rating.active', LS_TOKEN = 'rating.gh.token', LS_PENDING = 'rating.pending';
 const LS_ME = 'rating.me', LS_SKIP = 'rating.me.skip';
 // де лежать бали: репозиторій, з якого GitHub Pages віддає цю сторінку
-const GH = { owner: 'phys-kpkb', repo: 'gamma', branch: 'main', path: 'data.json' };
+const GH = { owner: 'Cluckh', repo: 'gamma', branch: 'main', path: 'data.json' };
 
 // адреси на кшталт …/gamma/201: GitHub Pages віддає на них 404.html, а той передає шлях сюди
 const BASE = (location.pathname.match(/^.*\//) || ['/'])[0];
@@ -1067,7 +1067,7 @@ function updateUndo(){
 
 function addLog(s, d, reset){
   const now = Date.now(), last = s.log[s.log.length - 1];
-  if (!reset && last && !last.r && now - last.t < 90000 && Math.sign(last.d) === Math.sign(d)) { last.d += d; last.t = now; }
+  if (!reset && last && !last.r && !last.c && now - last.t < 90000 && Math.sign(last.d) === Math.sign(d)) { last.d += d; last.t = now; }
   else s.log.push(reset ? { d, t: now, r: 1 } : { d, t: now });
   if (s.log.length > 30) s.log.splice(0, s.log.length - 30);
 }
@@ -1669,7 +1669,7 @@ function historyDialog(sid){
       const d = document.createElement('span');
       d.className = 'd ' + (e.d > 0 ? 'up' : 'down');
       d.textContent = e.r ? 'Обнулено' : (e.d > 0 ? '+' + e.d : '−' + Math.abs(e.d));
-      const t = document.createElement('span'); t.className = 't'; t.textContent = fmt(e.t);
+      const t = document.createElement('span'); t.className = 't'; t.textContent = (e.c ? e.c + ' · ' : '') + fmt(e.t);
       li.append(d, t); ul.appendChild(li);
     });
     sheet.querySelector('[data-x]').onclick = close;
