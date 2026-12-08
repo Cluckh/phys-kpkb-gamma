@@ -198,6 +198,17 @@ svg{display:block}
 .tabbar-in{max-width:744px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .tabs{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
 .tabs::-webkit-scrollbar{display:none}
+.tab-pair{flex:none;display:flex}
+.tab-pair .tab-more{margin-left:0}
+/* телефон: м'яке затемнення країв, щоб було видно, що групи гортаються */
+.tabs.fade-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.tabs.fade-l{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px);mask-image:linear-gradient(90deg,transparent,#000 36px)}
+.tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+/* комп'ютер і планшет: усі групи видно одразу, у кілька рядків, без гортання */
+@media (min-width:700px) and (min-height:520px){
+  .tabbar-in{max-width:1320px;align-items:flex-end}
+  .tabs{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none!important;mask-image:none!important}
+}
 .tab{
   flex:none;height:46px;padding:0 16px;border-radius:12px;
   border:1px solid var(--line-2);background:transparent;color:var(--muted);
@@ -1186,11 +1197,37 @@ function renderTabs(){
       m.setAttribute('aria-label', 'Дії з групою ' + g.name);
       m.innerHTML = ICON.dots;
       m.onclick = () => groupMenu(m, g.id);
-      wrap.appendChild(m);
+      const pair = document.createElement('span');
+      pair.className = 'tab-pair';
+      wrap.replaceChild(pair, b);
+      pair.append(b, m);
     }
     if (on) requestAnimationFrame(() => b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' }));
   });
+  requestAnimationFrame(tabsFade);
 }
+
+// краї панелі груп: показуємо, що є ще групи ліворуч/праворуч
+function tabsFade(){
+  const t = $('#tabs');
+  t.classList.toggle('fade-l', t.scrollLeft > 4);
+  t.classList.toggle('fade-r', t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
+}
+(function tabbarSetup(){
+  const t = $('#tabs'), bar = document.querySelector('.tabbar');
+  t.addEventListener('scroll', tabsFade, { passive: true });
+  addEventListener('resize', tabsFade);
+  // колесо миші гортає групи вбік (якщо вони не вміщаються)
+  t.addEventListener('wheel', e => {
+    if (t.scrollWidth <= t.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    t.scrollLeft += e.deltaY; e.preventDefault();
+  }, { passive: false });
+  // висота панелі може рости (кілька рядків) — відступ знизу сторінки під неї
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    const h = bar.getBoundingClientRect().height - parseFloat(getComputedStyle(bar).paddingBottom) + 12; // без вирізу знизу
+    document.documentElement.style.setProperty('--tabbar', Math.ceil(h + 3) + 'px');
+  }).observe(bar);
+})();
 
 function renderHeader(){
   const g = activeGroup();
